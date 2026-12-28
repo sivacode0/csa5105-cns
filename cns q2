@@ -1,0 +1,31 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char text[100], key[27];
+    int i;
+
+    printf("Enter plaintext: ");
+    scanf("%s", text);
+
+    printf("Enter substitution key: ");
+    scanf("%s", key);
+
+    printf("Encrypted text: ");
+
+    for(i = 0; text[i] != '\0'; i++)
+    {
+        if(text[i] >= 'A' && text[i] <= 'Z')
+        {
+            printf("%c", key[text[i] - 'A']);
+        }
+        else
+        {
+            printf("%c", text[i]);
+        }
+    }
+
+    return 0;
+}
