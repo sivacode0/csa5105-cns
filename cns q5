@@ -1,0 +1,30 @@
+
+#include <stdio.h>
+
+int main()
+{
+    char str[100];
+    int a, b, i, p, c;
+
+    printf("Enter plaintext: ");
+    scanf("%s", str);
+
+    printf("Enter a value: ");
+    scanf("%d", &a);
+
+    printf("Enter b value: ");
+    scanf("%d", &b);
+
+    printf("Encrypted text: ");
+
+    for(i = 0; str[i] != '\0'; i++)
+    {
+        p = str[i] - 'A';
+
+        c = (a * p + b) % 26;
+
+        printf("%c", c + 'A');
+    }
+
+    return 0;
+}
