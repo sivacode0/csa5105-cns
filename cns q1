@@ -1,0 +1,25 @@
+
+#include <stdio.h>
+
+int main()
+{
+    char text[100];
+    int k, i, c;
+
+    printf("Enter plaintext: ");
+    scanf("%s", text);
+
+    printf("Enter key (1-25): ");
+    scanf("%d", &k);
+
+    printf("Encrypted text: ");
+
+    for(i = 0; text[i] != '\0'; i++)
+    {
+        c = (text[i] - 'A' + k) % 26;
+
+        printf("%c", c + 'A');
+    }
+
+    return 0;
+}
