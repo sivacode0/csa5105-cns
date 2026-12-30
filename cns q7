@@ -1,0 +1,31 @@
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char cipher[] = "53‡‡†305))6*;4826)4‡.)4‡);806*;48†8¶60))85;;]8*;:‡*8†83";
+
+    char symbols[] = "012345689‡†¶)*;.]:(?—";
+    char letters[] = "lfbghaiemo dvnstpwryuc";
+
+    int i, j;
+
+    printf("Decrypted Message:\n");
+
+    for(i = 0; i < strlen(cipher); i++)
+    {
+        for(j = 0; j < strlen(symbols); j++)
+        {
+            if(cipher[i] == symbols[j])
+            {
+                printf("%c", letters[j]);
+                break;
+            }
+        }
+
+        if(j == strlen(symbols))
+            printf("%c", cipher[i]);
+    }
+
+    return 0;
+}
