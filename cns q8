@@ -1,0 +1,67 @@
+
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char plain[100], cipher[100];
+    char key[] = "CIPHER";
+    char alphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    char map[27];
+    int i, j, k = 0, found;
+
+    // Create cipher sequence using keyword
+    for(i = 0; key[i] != '\0'; i++)
+    {
+        found = 0;
+
+        for(j = 0; j < k; j++)
+        {
+            if(map[j] == key[i])
+                found = 1;
+        }
+
+        if(found == 0)
+            map[k++] = key[i];
+    }
+
+    // Add remaining unused letters
+    for(i = 0; i < 26; i++)
+    {
+        found = 0;
+
+        for(j = 0; j < k; j++)
+        {
+            if(map[j] == alphabet[i])
+                found = 1;
+        }
+
+        if(found == 0)
+            map[k++] = alphabet[i];
+    }
+
+    map[k] = '\0';
+
+    printf("Enter plaintext: ");
+    fgets(plain, sizeof(plain), stdin);
+
+    printf("Encrypted text: ");
+
+    for(i = 0; plain[i] != '\0'; i++)
+    {
+        if(isalpha(plain[i]))
+        {
+            char ch = toupper(plain[i]);
+            printf("%c", map[ch - 'A']);
+        }
+        else
+        {
+            printf("%c", plain[i]);
+        }
+    }
+
+    printf("\n");
+
+    return 0;
+}
